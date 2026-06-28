@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHUHAIB_OS v2025 — Aerospace Mechanical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Bebas+Neue&amp;family=Oxanium:wght@300;400;600;800&amp;display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #06090a;
+  --bg1:     #0b0f10;
+  --bg2:     #0f1518;
+  --green:   #00ff6a;
+  --green2:  #00cc55;
+  --cyan:    #00e5ff;
+  --amber:   #ffb300;
+  --red:     #ff3c5a;
+  --dim:     #1a2820;
+  --muted:   #3a5548;
+  --text:    #c8e8d0;
+  --text2:   #7aaa88;
+  --border:  #182820;
+  --scan:    rgba(0,255,106,0.018);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+/* CRT scanlines */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,var(--scan) 0px,var(--scan) 1px,transparent 1px,transparent 3px);
+  pointer-events:none;z-index:9999;
+}
+/* vignette */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,0.65) 100%);
+  pointer-events:none;z-index:9998;
+}
+
+/* ── BIOS ── */
+#bios{
+  position:fixed;inset:0;
+  background:#000;
+  z-index:10000;
+  padding:36px 44px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  color:#999;
+  overflow:hidden;
+}
+.bl{margin-bottom:2px;opacity:0;transition:opacity 0.1s;}
+.bg{color:#00ff6a;} .bc{color:#00e5ff;} .ba{color:#ffb300;} .br{color:#ff3c5a;}
+.bios-bar-wrap{margin-top:26px;display:flex;align-items:center;gap:14px;}
+.bios-bar{width:320px;height:16px;border:1px solid #333;position:relative;flex-shrink:0;}
+.bios-fill{height:100%;background:#00ff6a;width:0%;transition:width 0.04s linear;}
+#bios-pct{color:#00ff6a;font-size:12px;}
+
+/* ── NAVBAR ── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;height:44px;
+  background:rgba(6,9,10,0.97);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 24px;gap:0;
+  z-index:1000;backdrop-filter:blur(12px);
+}
+.nb-brand{
+  font-family:'Bebas Neue',sans-serif;font-size:21px;
+  color:var(--green);letter-spacing:2px;margin-right:28px;white-space:nowrap;
+}
+.nb-brand span{color:var(--amber);}
+#navbar nav{display:flex;gap:2px;flex:1;}
+#navbar nav a{
+  color:var(--text2);text-decoration:none;font-size:11px;
+  padding:4px 10px;border:1px solid transparent;
+  text-transform:uppercase;letter-spacing:1px;transition:all 0.15s;
+}
+#navbar nav a:hover{color:var(--green);border-color:var(--green);background:rgba(0,255,106,0.06);}
+.nb-right{display:flex;align-items:center;gap:12px;}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 7px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.25}}
+.nb-clock{font-size:12px;color:var(--cyan);letter-spacing:1.5px;white-space:nowrap;}
+
+/* ── SHARED ── */
+section{padding:88px 0;}
+.container{max-width:1120px;margin:0 auto;padding:0 32px;}
+.sec-eye{font-size:11px;color:var(--amber);letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:12px;}
+.sec-eye::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--amber),transparent);opacity:0.35;}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:52px;letter-spacing:3px;line-height:1;color:var(--text);margin-bottom:52px;}
+.sec-title span{color:var(--green);}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 0.55s,transform 0.55s;}
+.reveal.on{opacity:1;transform:none;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:108px 0 72px;position:relative;overflow:hidden;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:52px 52px;opacity:0.45;
+}
+.hero-glow{
+  position:absolute;width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,255,106,0.055) 0%,transparent 68%);
+  top:-160px;left:-160px;pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,255,0.04) 0%,transparent 68%);
+  bottom:-80px;right:80px;pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;}
+.hero-eye{font-size:12px;color:var(--cyan);letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;}
+.hero-eye::before{content:'> ';color:var(--green);}
+
+/* glitch */
+.glitch-wrap{position:relative;display:inline-block;margin-bottom:10px;}
+.glitch{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(54px,8.5vw,108px);
+  letter-spacing:5px;color:var(--green);
+  position:relative;display:block;line-height:1;
+}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;top:0;left:0;width:100%;}
+.glitch::before{color:var(--cyan);animation:g1 4s infinite;clip-path:polygon(0 0,100% 0,100% 30%,0 30%);}
+.glitch::after{color:var(--red);animation:g2 4s infinite;clip-path:polygon(0 68%,100% 68%,100% 100%,0 100%);}
+@keyframes g1{0%,93%,100%{transform:none;opacity:0}94%{transform:translate(-4px,1px);opacity:0.85}96%{transform:translate(3px,-1px);opacity:0.85}98%{opacity:0}}
+@keyframes g2{0%,92%,100%{transform:none;opacity:0}93%{transform:translate(4px,-2px);opacity:0.7}95%{transform:translate(-3px,2px);opacity:0.7}97%{opacity:0}}
+
+.hero-sub{
+  font-family:'Oxanium',sans-serif;
+  font-size:clamp(16px,2.2vw,24px);
+  color:var(--text2);font-weight:300;letter-spacing:2px;margin-bottom:12px;
+}
+.hero-sub span{color:var(--amber);font-weight:600;}
+.hero-loc{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:36px;}
+.hero-loc span{color:var(--green);}
+
+/* terminal */
+.term-box{background:var(--bg1);border:1px solid var(--border);border-radius:4px;max-width:660px;overflow:hidden;}
+.term-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;gap:7px;}
+.td{width:11px;height:11px;border-radius:50%;}
+.td-r{background:#ff5f56;} .td-y{background:#ffbd2e;} .td-g{background:#27c93f;}
+.term-ttl{font-size:11px;color:var(--muted);margin-left:8px;letter-spacing:1px;}
+.term-body{padding:18px 22px;font-size:13px;line-height:2.1;}
+.tp{color:var(--green);}
+.to{color:var(--text2);}
+.tc{color:var(--cyan);}
+.cursor{display:inline-block;width:8px;height:14px;background:var(--green);vertical-align:middle;margin-left:2px;animation:blink 1s step-end infinite;}
+@keyframes blink{50%{opacity:0}}
+
+.hero-cta{margin-top:38px;display:flex;gap:14px;flex-wrap:wrap;}
+.btn{
+  padding:10px 26px;border:1px solid var(--green);background:transparent;
+  color:var(--green);font-family:'JetBrains Mono',monospace;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;transition:all 0.2s;position:relative;overflow:hidden;
+}
+.btn::before{content:'';position:absolute;left:-100%;top:0;width:100%;height:100%;background:rgba(0,255,106,0.09);transition:left 0.2s;}
+.btn:hover::before{left:0;}
+.btn:hover{box-shadow:0 0 18px rgba(0,255,106,0.28);}
+.btn-cy{border-color:var(--cyan);color:var(--cyan);}
+.btn-cy::before{background:rgba(0,229,255,0.09);}
+.btn-cy:hover{box-shadow:0 0 18px rgba(0,229,255,0.25);}
+
+/* ── ABOUT ── */
+#about{padding-top:72px;}
+.about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:52px;align-items:start;}
+.about-text p{color:var(--text2);margin-bottom:16px;font-size:13px;line-height:1.95;}
+.about-text p strong{color:var(--green);font-weight:500;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.stat-card{background:var(--bg1);border:1px solid var(--border);padding:22px;position:relative;overflow:hidden;transition:border-color 0.2s;}
+.stat-card:hover{border-color:var(--green);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--green);}
+.stat-card.cy::before{background:var(--cyan);}
+.stat-card.am::before{background:var(--amber);}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:42px;color:var(--green);line-height:1;}
+.stat-card.cy .stat-num{color:var(--cyan);}
+.stat-card.am .stat-num{color:var(--amber);}
+.stat-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+
+/* ── SKILLS ── */
+#skills{background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:18px;}
+.sk-card{
+  background:var(--bg);border:1px solid var(--border);padding:22px;
+  position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s;
+}
+.sk-card:hover{border-color:var(--green);transform:translateY(-2px);}
+.sk-card::after{content:'';position:absolute;bottom:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width 0.3s;}
+.sk-card:hover::after{width:100%;}
+.sk-icon{font-size:22px;margin-bottom:10px;}
+.sk-name{font-family:'Oxanium',sans-serif;font-size:13px;font-weight:600;color:var(--text);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px;}
+.sk-bar-bg{height:3px;background:var(--dim);border-radius:2px;overflow:hidden;margin-bottom:6px;}
+.sk-bar{height:100%;background:linear-gradient(90deg,var(--green),var(--cyan));border-radius:2px;width:0%;transition:width 1.1s ease 0.2s;}
+.sk-bar.am{background:linear-gradient(90deg,var(--amber),#e65100);}
+.sk-pct{font-size:11px;color:var(--muted);}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+.sk-tag{font-size:10px;padding:2px 8px;border:1px solid var(--dim);color:var(--muted);border-radius:2px;letter-spacing:0.5px;}
+
+/* ── TIMELINE ── */
+#experience .tl{position:relative;padding-left:34px;}
+#experience .tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--green),var(--cyan),transparent);opacity:0.35;}
+.tl-item{position:relative;margin-bottom:36px;padding:24px;background:var(--bg1);border:1px solid var(--border);transition:border-color 0.2s;}
+.tl-item:hover{border-color:var(--green);}
+.tl-item::before{content:'';position:absolute;left:-43px;top:28px;width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);}
+.tl-item.edu::before{background:var(--cyan);box-shadow:0 0 10px var(--cyan);}
+.tl-item.cert::before{background:var(--amber);box-shadow:0 0 10px var(--amber);}
+.tl-meta{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+.tl-role{font-family:'Oxanium',sans-serif;font-size:16px;font-weight:600;color:var(--text);}
+.tl-co{color:var(--green);font-size:13px;}
+.tl-co.cy{color:var(--cyan);}
+.tl-co.am{color:var(--amber);}
+.tl-date{font-size:11px;color:var(--amber);letter-spacing:1px;white-space:nowrap;}
+.tl-desc{color:var(--text2);font-size:13px;line-height:1.85;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.tl-tag{font-size:10px;padding:2px 10px;background:var(--dim);color:var(--green);border:1px solid var(--border);letter-spacing:0.5px;text-transform:uppercase;}
+.tl-tag.cy{color:var(--cyan);}
+.tl-tag.am{color:var(--amber);}
+
+/* ── PROJECTS ── */
+#projects{background:var(--bg1);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;}
+.proj-card{
+  background:var(--bg);border:1px solid var(--border);padding:26px;
+  position:relative;overflow:hidden;transition:border-color 0.2s,box-shadow 0.2s;
+  display:flex;flex-direction:column;
+}
+.proj-card:hover{border-color:var(--cyan);box-shadow:0 0 26px rgba(0,229,255,0.07);}
+.proj-num{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--dim);line-height:1;position:absolute;top:10px;right:14px;}
+.proj-cat{font-size:10px;color:var(--cyan);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px;}
+.proj-title{font-family:'Oxanium',sans-serif;font-size:15px;font-weight:600;color:var(--text);margin-bottom:12px;line-height:1.4;padding-right:44px;}
+.proj-desc{color:var(--text2);font-size:12px;line-height:1.85;flex:1;}
+.proj-hl{margin-top:14px;border-top:1px solid var(--border);padding-top:14px;}
+.proj-hi{font-size:11px;color:var(--muted);padding:2px 0;display:flex;align-items:flex-start;gap:8px;}
+.proj-hi::before{content:'▸';color:var(--green);flex-shrink:0;}
+.proj-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
+.proj-tool{font-size:10px;padding:2px 8px;border:1px solid var(--dim);color:var(--text2);letter-spacing:0.5px;background:var(--bg1);}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start;}
+.ci{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--border);margin-bottom:12px;background:var(--bg1);transition:border-color 0.2s;text-decoration:none;}
+.ci:hover{border-color:var(--green);}
+.ci-ico{color:var(--green);font-size:16px;width:22px;text-align:center;flex-shrink:0;}
+.ci-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.ci-val{font-size:13px;color:var(--text);}
+.avail{margin-top:22px;padding:16px;border:1px solid var(--green);background:rgba(0,255,106,0.04);}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);display:inline-block;margin-right:8px;animation:pulse 2s infinite;}
+.avail-txt{font-size:13px;color:var(--green);}
+/* contact terminal */
+.ct-box{background:var(--bg1);border:1px solid var(--border);border-radius:4px;overflow:hidden;}
+#ct-out{padding:16px 20px;min-height:230px;max-height:340px;overflow-y:auto;font-size:12px;line-height:2.1;}
+.ct-ln{display:block;}
+.ct-pl{display:flex;align-items:center;padding:10px 20px;border-top:1px solid var(--border);background:var(--bg);}
+.ct-ps{color:var(--green);white-space:nowrap;}
+#ct-in{background:transparent;border:none;outline:none;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;flex:1;padding:0 8px;caret-color:var(--green);}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--border);padding:24px 0;background:var(--bg1);}
+footer .container{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+.ft-logo{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--green);letter-spacing:3px;}
+.ft-copy{font-size:11px;color:var(--muted);}
+.ft-badge{font-size:10px;color:var(--green);border:1px solid var(--green);padding:4px 10px;letter-spacing:2px;opacity:0.55;}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--dim);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--green);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .about-grid,.contact-grid{grid-template-columns:1fr;}
+  #navbar nav{display:none;}
+  .sec-title{font-size:38px;}
+  .glitch{font-size:54px;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- BIOS -->
+<div id="bios">
+  <div id="bc"></div>
+  <div class="bios-bar-wrap">
+    <div class="bios-bar"><div class="bios-fill" id="bf"></div></div>
+    <span id="bios-pct">0%</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<div id="navbar">
+  <div class="nb-brand">SHUHAIB<span>_OS</span></div>
+  <nav>
+    <a href="#about">./about</a>
+    <a href="#skills">./skills</a>
+    <a href="#experience">./timeline</a>
+    <a href="#projects">./projects</a>
+    <a href="#contact">./contact</a>
+  </nav>
+  <div class="nb-right">
+    <div class="status-dot"></div>
+    <div class="nb-clock" id="clk">00:00:00</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="container hero-inner">
+    <div class="hero-eye">BOOT SEQUENCE COMPLETE — LOADING ENGINEER_PROFILE.exe</div>
+    <div class="glitch-wrap">
+      <span class="glitch" data-text="MUHAMMED SHUHAIB">MUHAMMED SHUHAIB</span>
+    </div>
+    <div class="hero-sub">Graduate <span>Mechanical Engineer</span> — Aerospace Structures &amp; Avionics</div>
+    <div class="hero-loc">
+      <span>&#x25B8;</span> London E14, UK &nbsp;|&nbsp;
+      <span>Open to Relocation UK &amp; International</span>
+    </div>
+    <div class="term-box">
+      <div class="term-bar">
+        <div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div>
+        <span class="term-ttl">shuhaib@aerospace-portfolio ~ bash</span>
+      </div>
+      <div class="term-body">
+        <span style="display:block"><span class="tp">shuhaib@portfolio:~$</span> <span style="color:var(--text)">cat profile.txt</span></span>
+        <span style="display:block" class="to">BEng (Hons) Mechanical Engineering &mdash; University of Greenwich, 2025</span>
+        <span style="display:block"><span class="tp">shuhaib@portfolio:~$</span> <span style="color:var(--text)">./specialisation --verbose</span></span>
+        <span style="display:block"><span class="tc" id="typed"></span><span class="cursor"></span></span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#projects" class="btn">&#x25BA; View Projects</a>
+      <a href="#contact" class="btn btn-cy">&#x26A1; Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="sec-eye">01 // Profile</div>
+    <h2 class="sec-title">ABOUT <span>ME</span></h2>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>Graduate Mechanical Engineer specialising in <strong>aerospace structures, avionics systems, vibration analysis and computational modelling</strong>. Experienced in ANSYS FEA/CFD, MATLAB, and SolidWorks through a portfolio of advanced engineering projects.</p>
+        <p>My final-year thesis built a full <strong>2-DOF dynamic model</strong> of a washing machine drum using MATLAB ode45 — parametric analysis showed damping as the dominant stabilising parameter, reducing vibration amplitude by <strong>over 50%</strong>.</p>
+        <p>Aerospace project work includes <strong>helicopter collective pitch mechanism design</strong> (3,675 N structural load analysis, 15% weight reduction), fly-by-wire active inceptor modelling, and aircraft electronics mounting compliance under DO-160 shock and vibration environments.</p>
+        <p>Seeking a graduate role in <strong>aerospace stress analysis, structural design, or avionics integration</strong>. Open to relocation throughout the UK and internationally.</p>
+      </div>
+      <div>
+        <div class="stat-grid">
+          <div class="stat-card"><div class="stat-num">2025</div><div class="stat-lbl">BEng Hons Grad</div></div>
+          <div class="stat-card am"><div class="stat-num">5+</div><div class="stat-lbl">Major Projects</div></div>
+          <div class="stat-card cy"><div class="stat-num">&gt;50%</div><div class="stat-lbl">Vibration Reduction</div></div>
+          <div class="stat-card"><div class="stat-num">15%</div><div class="stat-lbl">Weight Saving</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="sec-eye">02 // Capabilities</div>
+    <h2 class="sec-title">CORE <span>SKILLS</span></h2>
+    <div class="skills-grid">
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F4D0;</div>
+        <div class="sk-name">MATLAB</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="88"></div></div>
+        <div class="sk-pct">ODEs &middot; Vibration &middot; Numerical Methods &middot; ode45</div>
+        <div class="sk-tags"><span class="sk-tag">2-DOF Modelling</span><span class="sk-tag">Runge-Kutta</span><span class="sk-tag">Freq Analysis</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F30A;</div>
+        <div class="sk-name">ANSYS Fluent (CFD)</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="82"></div></div>
+        <div class="sk-pct">3D Flow &middot; Turbulence Modelling &middot; Mesh Independence</div>
+        <div class="sk-tags"><span class="sk-tag">Reynolds No.</span><span class="sk-tag">Dean No.</span><span class="sk-tag">Residuals</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F9F1;</div>
+        <div class="sk-name">ANSYS Mechanical (FEA)</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="82"></div></div>
+        <div class="sk-pct">Structural Integrity &middot; Stress Analysis &middot; Modal</div>
+        <div class="sk-tags"><span class="sk-tag">Margin of Safety</span><span class="sk-tag">Al 6061-T651</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F527;</div>
+        <div class="sk-name">SolidWorks</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="85"></div></div>
+        <div class="sk-pct">3D Modelling &middot; Assembly &middot; ISO/BS Drawings</div>
+        <div class="sk-tags"><span class="sk-tag">GD&amp;T</span><span class="sk-tag">Tolerancing</span><span class="sk-tag">FMEA</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x2708;&#xFE0F;</div>
+        <div class="sk-name">Aerospace Structures</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="80"></div></div>
+        <div class="sk-pct">Stress Analysis &middot; Certification &middot; Safety Factors</div>
+        <div class="sk-tags"><span class="sk-tag">CS-25</span><span class="sk-tag">DO-160</span><span class="sk-tag">FMEA</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F4F3;</div>
+        <div class="sk-name">Vibration &amp; Dynamics</div>
+        <div class="sk-bar-bg"><div class="sk-bar" data-p="90"></div></div>
+        <div class="sk-pct">Modal Analysis &middot; Resonance &middot; Accelerometers</div>
+        <div class="sk-tags"><span class="sk-tag">Dunkerley</span><span class="sk-tag">Signal Processing</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F6E9;&#xFE0F;</div>
+        <div class="sk-name">Avionics Systems</div>
+        <div class="sk-bar-bg"><div class="sk-bar am" data-p="78"></div></div>
+        <div class="sk-pct">Fly-by-Wire &middot; Active Inceptors &middot; Flight Control</div>
+        <div class="sk-tags"><span class="sk-tag">Force Sensors</span><span class="sk-tag">Actuators</span></div>
+      </div>
+
+      <div class="sk-card reveal">
+        <div class="sk-icon">&#x1F4CA;</div>
+        <div class="sk-name">Tech Documentation</div>
+        <div class="sk-bar-bg"><div class="sk-bar am" data-p="92"></div></div>
+        <div class="sk-pct">ISO/BS &middot; Engineering Reports &middot; SOPs</div>
+        <div class="sk-tags"><span class="sk-tag">Excel Advanced</span><span class="sk-tag">Word Advanced</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="sec-eye">03 // Timeline</div>
+    <h2 class="sec-title">EXPERIENCE <span>&amp;</span> EDUCATION</h2>
+    <div class="tl">
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Graduate Mechanical Engineer</div>
+            <div class="tl-co">Seeking — Aerospace Structures / Avionics / Stress Analysis</div>
+          </div>
+          <div class="tl-date">2025 &mdash; PRESENT</div>
+        </div>
+        <div class="tl-desc">Available for graduate roles in aerospace stress analysis, structural design, or avionics integration. Open to relocation throughout the UK and internationally. Bringing hands-on simulation and validation experience from five advanced engineering projects.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Open to Work</span>
+          <span class="tl-tag am">London E14</span>
+          <span class="tl-tag cy">Relocation Ready</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Bartender / Bar Team Member</div>
+            <div class="tl-co">Josephine Bouchon, London</div>
+          </div>
+          <div class="tl-date">2024 &mdash; PRESENT</div>
+        </div>
+        <div class="tl-desc">Delivered service in a high-pressure, fast-paced environment. Developed strong communication, teamwork, stakeholder management, adaptability and problem-solving skills. Maintained strict health, safety and hygiene standards throughout.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">H&amp;S Compliance</span>
+          <span class="tl-tag">Teamwork</span>
+          <span class="tl-tag am">Stakeholder Management</span>
+        </div>
+      </div>
+
+      <div class="tl-item reveal">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Barback / Bartender</div>
+            <div class="tl-co">Din Tai Fung, London</div>
+          </div>
+          <div class="tl-date">2023 &mdash; 2024</div>
+        </div>
+        <div class="tl-desc">Supported bar operations in a globally recognised fine-dining environment. Built precision and consistency habits transferable to regulated technical roles.</div>
+        <div class="tl-tags">
+          <span class="tl-tag">Adaptability</span>
+          <span class="tl-tag">Quality Standards</span>
+        </div>
+      </div>
+
+      <div class="tl-item edu reveal">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">BEng (Hons) Mechanical Engineering</div>
+            <div class="tl-co cy">University of Greenwich &mdash; Second Class Honours</div>
+          </div>
+          <div class="tl-date">2022 &mdash; OCT 2025</div>
+        </div>
+        <div class="tl-desc">Comprehensive programme covering aerospace structures, fluid mechanics, thermodynamics, avionics, dynamics and numerical methods. Completed a validated original-research final-year project in vibration dynamics.</div>
+        <div class="tl-tags">
+          <span class="tl-tag cy">Avionics Systems</span>
+          <span class="tl-tag cy">Advanced Fluid Mechanics</span>
+          <span class="tl-tag cy">Dynamics of Systems</span>
+          <span class="tl-tag cy">Numerical Methods</span>
+          <span class="tl-tag cy">Thermodynamics</span>
+          <span class="tl-tag cy">Compressible Flow</span>
+          <span class="tl-tag cy">Turbomachinery</span>
+        </div>
+      </div>
+
+      <div class="tl-item cert reveal">
+        <div class="tl-meta">
+          <div>
+            <div class="tl-role">Engineering Job Simulation</div>
+            <div class="tl-co am">British Airways (Forage)</div>
+          </div>
+          <div class="tl-date">CERTIFICATION</div>
+        </div>
+        <div class="tl-desc">Completed British Airways&#x2019; engineering job simulation, gaining insight into aerospace maintenance workflows, safety protocols and engineering operations in a commercial aviation setting.</div>
+        <div class="tl-tags">
+          <span class="tl-tag am">Aerospace Maintenance</span>
+          <span class="tl-tag am">Safety Protocols</span>
+          <span class="tl-tag am">Aviation Ops</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="sec-eye">04 // Engineering Work</div>
+    <h2 class="sec-title">SELECT <span>PROJECTS</span></h2>
+    <div class="proj-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-num">01</div>
+        <div class="proj-cat">Final Year Project &middot; Vibration Dynamics</div>
+        <div class="proj-title">Vibration of a Drum-Type Washing Machine</div>
+        <div class="proj-desc">2-DOF dynamic model representing horizontal and vertical drum vibrations. MATLAB ode45 simulations evaluated system response over 0&ndash;5 s. Modelled 20 kg drum at 1000 rpm with 4000 N/m spring stiffness and 300 Ns/m damping.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">Damping identified as dominant parameter; vibration amplitude reduced &gt;50%</div>
+          <div class="proj-hi">Parametric sweep of mass, stiffness and damping against resonance</div>
+          <div class="proj-hi">Validated against published experimental and theoretical studies</div>
+          <div class="proj-hi">Engineering recommendations for improved equipment service life</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">MATLAB</span><span class="proj-tool">ode45</span><span class="proj-tool">2-DOF</span><span class="proj-tool">Vibration Analysis</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">02</div>
+        <div class="proj-cat">Avionics Systems &middot; Aerospace Mechanisms</div>
+        <div class="proj-title">Helicopter Collective Pitch Mechanism Design</div>
+        <div class="proj-desc">Designed a collective pitch control mechanism for rotorcraft. Mechanical advantage calculated at 10&deg; forward, neutral and 10&deg; aft positions. 15% weight reduction achieved via aerospace-grade aluminium alloy selection.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">Structural load analysis: 3,675 N &amp; 131 Nm torque</div>
+          <div class="proj-hi">Shock loading evaluation and dynamic response equations</div>
+          <div class="proj-hi">Margin-of-safety assessments under critical operating loads</div>
+          <div class="proj-hi">ISO/BS-compliant engineering drawings with FMEA</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">SolidWorks</span><span class="proj-tool">CATIA</span><span class="proj-tool">FMEA</span><span class="proj-tool">ISO Drawings</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">03</div>
+        <div class="proj-cat">Fly-by-Wire &middot; Aircraft Systems</div>
+        <div class="proj-title">Active Inceptor &amp; Aircraft Systems Analysis</div>
+        <div class="proj-desc">Mathematical models of active inceptor systems used in fly-by-wire aircraft. Analysed force sensor behaviour, actuator loading and mechanism dynamics under aircraft vibration environments.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">Fatigue loading and dynamic amplification effects evaluated</div>
+          <div class="proj-hi">Aircraft certification and structural assessment methodologies applied</div>
+          <div class="proj-hi">Actuator loading and force transmission characterised</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">MATLAB</span><span class="proj-tool">Dynamics</span><span class="proj-tool">Fly-by-Wire</span><span class="proj-tool">DO-160</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">04</div>
+        <div class="proj-cat">Aerospace Structures &middot; Mounting Analysis</div>
+        <div class="proj-title">Aircraft Electronics Box Mounting Analysis</div>
+        <div class="proj-desc">Natural frequency calculation of aircraft-mounted electronic equipment using beam vibration theory. Structural performance of Al 6061-T651 assessed under aerospace shock and vibration loads.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">M5 stainless-steel fastener preload and mounting integrity assessed</div>
+          <div class="proj-hi">Resonance risk and compliance with aerospace loading environments</div>
+          <div class="proj-hi">Beam vibration theory applied to avionics packaging</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">Beam Vibration</span><span class="proj-tool">Al 6061-T651</span><span class="proj-tool">FEA</span><span class="proj-tool">Aerospace</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">05</div>
+        <div class="proj-cat">Numerical Methods &middot; CFD + FEA</div>
+        <div class="proj-title">CFD + FEA Curved Pipe Simulation</div>
+        <div class="proj-desc">3D flow behaviour and secondary flow development in ANSYS Fluent. Full mesh-independence study, turbulence modelling, structural FEA and pressure/velocity field validation against analytical models.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">Reynolds and Dean number comparison</div>
+          <div class="proj-hi">Convergence analysis via residual monitoring</div>
+          <div class="proj-hi">Boundary condition sensitivity analysis</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">ANSYS Fluent</span><span class="proj-tool">FEA</span><span class="proj-tool">CFD</span><span class="proj-tool">MATLAB</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-num">06</div>
+        <div class="proj-cat">Dynamics &middot; Experimental Validation</div>
+        <div class="proj-title">Lateral Beam Vibration &mdash; Dunkerley&#x2019;s Method</div>
+        <div class="proj-desc">Experimental validation of Dunkerley&#x2019;s method using accelerometer data. Natural frequencies computed under variable mass loading with full modal behaviour and resonance risk assessment.</div>
+        <div class="proj-hl">
+          <div class="proj-hi">Vibration signals filtered and processed to remove noise</div>
+          <div class="proj-hi">Damping and energy dissipation characteristics evaluated</div>
+          <div class="proj-hi">Theoretical predictions validated against lab measurements</div>
+        </div>
+        <div class="proj-tools"><span class="proj-tool">Accelerometers</span><span class="proj-tool">Signal Processing</span><span class="proj-tool">MATLAB</span><span class="proj-tool">Modal Analysis</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="sec-eye">05 // Contact</div>
+    <h2 class="sec-title">GET IN <span>TOUCH</span></h2>
+    <div class="contact-grid">
+      <div class="reveal">
+        <a class="ci" href="mailto:muhammedshuhaib2024@gmail.com">
+          <div class="ci-ico">@</div>
+          <div><div class="ci-lbl">Email</div><div class="ci-val">muhammedshuhaib2024@gmail.com</div></div>
+        </a>
+        <a class="ci" href="tel:+447833841005">
+          <div class="ci-ico">&#x260E;</div>
+          <div><div class="ci-lbl">Phone</div><div class="ci-val">+44 7833 841005</div></div>
+        </a>
+        <a class="ci" href="https://www.linkedin.com/in/Shuhaib7" target="_blank" rel="noopener">
+          <div class="ci-ico">in</div>
+          <div><div class="ci-lbl">LinkedIn</div><div class="ci-val">linkedin.com/in/Shuhaib7</div></div>
+        </a>
+        <a class="ci" href="#">
+          <div class="ci-ico">&#x1F4CD;</div>
+          <div><div class="ci-lbl">Location</div><div class="ci-val">London E14 &mdash; Open to Relocation UK &amp; International</div></div>
+        </a>
+        <div class="avail">
+          <span class="avail-dot"></span>
+          <span class="avail-txt">Available for aerospace graduate roles</span>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <div class="ct-box">
+          <div class="term-bar">
+            <div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div>
+            <span class="term-ttl">contact_terminal.sh &mdash; type &lsquo;help&rsquo;</span>
+          </div>
+          <div id="ct-out">
+            <span class="ct-ln" style="color:var(--green)">SHUHAIB_OS Contact Terminal v2025</span>
+            <span class="ct-ln" style="color:var(--text2)">Type <span style="color:var(--cyan)">'help'</span> to see commands.</span>
+            <span class="ct-ln">&nbsp;</span>
+          </div>
+          <div class="ct-pl">
+            <span class="ct-ps">visitor@shuhaib:~$&nbsp;</span>
+            <input id="ct-in" type="text" autocomplete="off" spellcheck="false" placeholder="enter command...">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="ft-logo">SHUHAIB_OS</div>
+    <div class="ft-copy">&copy; 2025 Muhammed Shuhaib &mdash; Graduate Mechanical Engineer, London</div>
+    <div class="ft-badge">SYSTEM ONLINE</div>
+  </div>
+</footer>
+
+<script>
+/* ── BIOS ── */
+(function(){
+  var lines=[
+    {t:'SHUHAIB_OS BIOS v2025.10.31 — Aerospace Edition',c:'bg'},
+    {t:'Copyright (C) 2025 Muhammed Shuhaib. All Rights Reserved.',c:''},
+    {t:'',c:''},
+    {t:'CPU: BEng (Hons) Mechanical Engineering @ University of Greenwich',c:'bc'},
+    {t:'RAM: 6x Engineering Projects Loaded [VALIDATED OK]',c:'bc'},
+    {t:'GPU: ANSYS CFD + FEA Rendering Engine [DETECTED]',c:'bc'},
+    {t:'DISK: MATLAB / SolidWorks / CATIA / Fusion 360 [MOUNTED]',c:'bc'},
+    {t:'NET:  LinkedIn > linkedin.com/in/Shuhaib7 [CONNECTED]',c:'bc'},
+    {t:'',c:''},
+    {t:'Initialising Vibration Analysis Module.......... OK',c:''},
+    {t:'Loading Aerospace Structures Framework.......... OK',c:''},
+    {t:'Starting ANSYS Fluent CFD Services.............. OK',c:''},
+    {t:'Mounting Fly-by-Wire Avionics Stack............. OK',c:''},
+    {t:'Verifying ISO/BS Engineering Drawing Suite...... OK',c:''},
+    {t:'Checking Structural Integrity Protocols......... OK',c:''},
+    {t:'',c:''},
+    {t:'[CERT]  British Airways Engineering Job Simulation: LOADED',c:'ba'},
+    {t:'[WARN]  Bartender mode active — multitask buffer overflow prevention ON',c:'ba'},
+    {t:'[INFO]  Open to relocation: UK + International',c:'bg'},
+    {t:'',c:''},
+    {t:'SHUHAIB_OS is ready. Launching portfolio...',c:'bg'},
+  ];
+  var bc=document.getElementById('bc');
+  var bf=document.getElementById('bf');
+  var pp=document.getElementById('bios-pct');
+  var bios=document.getElementById('bios');
+  lines.forEach(function(l,i){
+    setTimeout(function(){
+      var d=document.createElement('div');
+      d.className='bl'+(l.c?' '+l.c:'');
+      d.textContent=l.t;
+      bc.appendChild(d);
+      requestAnimationFrame(function(){d.style.opacity='1';});
+      bc.scrollTop=bc.scrollHeight;
+    },i*75);
+  });
+  var p=0;
+  var iv=setInterval(function(){
+    p=Math.min(p+1.5,100);
+    bf.style.width=p+'%';
+    pp.textContent=Math.round(p)+'%';
+    if(p>=100){
+      clearInterval(iv);
+      setTimeout(function(){
+        bios.style.transition='opacity 0.55s';
+        bios.style.opacity='0';
+        setTimeout(function(){bios.style.display='none';startTyping();},560);
+      },350);
+    }
+  },25);
+})();
+
+/* ── CLOCK ── */
+function tick(){
+  var d=new Date();
+  var h=String(d.getHours()).padStart(2,'0');
+  var m=String(d.getMinutes()).padStart(2,'0');
+  var s=String(d.getSeconds()).padStart(2,'0');
+  document.getElementById('clk').textContent=h+':'+m+':'+s;
+}
+setInterval(tick,1000);tick();
+
+/* ── TYPING ── */
+function startTyping(){
+  var phrases=[
+    'Aerospace Structures & Stress Analysis',
+    'MATLAB | ANSYS CFD/FEA | SolidWorks',
+    'Vibration Dynamics | 2-DOF Modelling',
+    'Fly-by-Wire Avionics | Flight Control',
+    'Open to Opportunities — UK & International',
+  ];
+  var pi=0,ci=0,del=false;
+  var el=document.getElementById('typed');
+  function run(){
+    var ph=phrases[pi];
+    if(!del){
+      el.textContent=ph.slice(0,++ci);
+      if(ci===ph.length){del=true;setTimeout(run,2400);return;}
+    } else {
+      el.textContent=ph.slice(0,--ci);
+      if(ci===0){del=false;pi=(pi+1)%phrases.length;setTimeout(run,380);return;}
+    }
+    setTimeout(run,del?38:68);
+  }
+  run();
+}
+
+/* ── REVEAL ── */
+var revEls=document.querySelectorAll('.reveal');
+var ro=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on');});
+},{threshold:0.1});
+revEls.forEach(function(el){ro.observe(el);});
+
+/* ── SKILL BARS ── */
+var bo=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.sk-bar').forEach(function(b){
+        b.style.width=b.dataset.p+'%';
+      });
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.sk-card').forEach(function(c){bo.observe(c);});
+
+/* ── CONTACT TERMINAL ── */
+(function(){
+  var out=document.getElementById('ct-out');
+  var inp=document.getElementById('ct-in');
+  var cmds={
+    help:function(){return[
+      {t:'Available commands:',c:'var(--amber)'},
+      {t:'  email      show email address',c:'var(--text2)'},
+      {t:'  phone      show phone number',c:'var(--text2)'},
+      {t:'  linkedin   show LinkedIn URL',c:'var(--text2)'},
+      {t:'  location   show location info',c:'var(--text2)'},
+      {t:'  skills     list technical skills',c:'var(--text2)'},
+      {t:'  projects   list project names',c:'var(--text2)'},
+      {t:'  hire       reasons to hire Shuhaib',c:'var(--text2)'},
+      {t:'  clear      clear terminal',c:'var(--text2)'},
+    ];},
+    email:function(){return[{t:'muhammedshuhaib2024@gmail.com',c:'var(--cyan)'}];},
+    phone:function(){return[{t:'+44 7833 841005',c:'var(--cyan)'}];},
+    linkedin:function(){return[{t:'linkedin.com/in/Shuhaib7',c:'var(--cyan)'}];},
+    location:function(){return[
+      {t:'London E14, United Kingdom',c:'var(--cyan)'},
+      {t:'Open to relocation: UK & International',c:'var(--green)'},
+    ];},
+    skills:function(){return[
+      {t:'MATLAB (ode45, vibration, numerical methods)',c:'var(--green)'},
+      {t:'ANSYS CFD (Fluent) + FEA (Mechanical)',c:'var(--green)'},
+      {t:'SolidWorks, CATIA (basic), Fusion 360',c:'var(--green)'},
+      {t:'Aerospace Structures, Stress Analysis, FMEA',c:'var(--green)'},
+      {t:'Avionics, Fly-by-Wire, Flight Control Systems',c:'var(--green)'},
+      {t:'ISO/BS Engineering Documentation, SOPs',c:'var(--green)'},
+    ];},
+    projects:function(){return[
+      {t:'01  Vibration Dynamics of Washing Machine (FYP)',c:'var(--cyan)'},
+      {t:'02  Helicopter Collective Pitch Mechanism',c:'var(--cyan)'},
+      {t:'03  Active Inceptor & Aircraft Systems Analysis',c:'var(--cyan)'},
+      {t:'04  Aircraft Electronics Box Mounting Analysis',c:'var(--cyan)'},
+      {t:'05  CFD + FEA Curved Pipe Simulation',c:'var(--cyan)'},
+      {t:'06  Lateral Beam Vibration — Dunkerley Method',c:'var(--cyan)'},
+    ];},
+    hire:function(){return[
+      {t:'[1] BEng (Hons) Mech Eng — University of Greenwich 2025',c:'var(--green)'},
+      {t:'[2] Proven simulation & validation across 6 projects',c:'var(--green)'},
+      {t:'[3] Aerospace structures + avionics + CFD/FEA in one profile',c:'var(--green)'},
+      {t:'[4] British Airways Engineering Simulation certified',c:'var(--amber)'},
+      {t:'[5] Cool under pressure — tested nightly at Josephine Bouchon',c:'var(--amber)'},
+      {t:'[6] Open to relocation. Ready immediately.',c:'var(--cyan)'},
+    ];},
+    clear:function(){out.innerHTML='';return[];}
+  };
+  function addLine(text,color){
+    var s=document.createElement('span');
+    s.className='ct-ln';
+    s.style.color=color||'var(--text2)';
+    s.textContent=text;
+    out.appendChild(s);
+    out.scrollTop=out.scrollHeight;
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key!=='Enter')return;
+    var v=inp.value.trim().toLowerCase();
+    inp.value='';
+    if(!v)return;
+    addLine('visitor@shuhaib:~$ '+v,'var(--green)');
+    var fn=cmds[v];
+    if(fn){fn().forEach(function(r){addLine(r.t,r.c);});}
+    else{addLine("command not found: '"+v+"' — type 'help' for commands",'var(--red)');}
+    addLine(' ');
+  });
+})();
+</script>
+</body>
+</html>
